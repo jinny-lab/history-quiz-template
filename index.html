@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ALL라 퀴즈 템플릿</title>
+  <title>History Quiz Template</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./">ALL라</a>
+    <div class="site-identity">
+      <a class="brand" href="./">History Quiz Template</a>
+      <small class="muted">v1.1.1</small>
+    </div>
     <nav aria-label="화면 선택">
       <button id="play-tab" aria-pressed="true" aria-controls="play">문제 풀기</button>
       <button id="edit-tab" aria-pressed="false" aria-controls="edit">퀴즈 편집기</button>
@@ -33,12 +36,26 @@
       <h1 id="editor-title">퀴즈 편집기</h1>
       <div class="toolbar">
         <label>퀴즈 제목 <input id="deck-title" maxlength="100"></label>
-        <label>기존 퀴즈 열기 <input type="file" id="import-deck" accept=".json,application/json"></label>
+        <div class="file-field">
+          <span id="import-deck-label">기존 퀴즈 열기</span>
+          <div class="file-picker">
+            <button id="import-deck-button" type="button" aria-labelledby="import-deck-button import-deck-label" aria-describedby="import-deck-name">파일 선택</button>
+            <span id="import-deck-name" class="muted">선택된 파일 없음</span>
+            <input type="file" id="import-deck" accept=".json,application/json" hidden>
+          </div>
+        </div>
       </div>
       <div class="columns">
         <section class="panel stack" aria-labelledby="sources-title">
           <h2 id="sources-title">작업 자료</h2>
-          <label>TXT·Markdown 파일 <input type="file" id="source-file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
+          <div class="file-field">
+            <span id="source-file-label">TXT·Markdown 파일</span>
+            <div class="file-picker">
+              <button id="source-file-button" type="button" aria-labelledby="source-file-button source-file-label" aria-describedby="source-file-name">파일 선택</button>
+              <span id="source-file-name" class="muted" role="status">선택된 파일 없음</span>
+              <input type="file" id="source-file" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
+            </div>
+          </div>
           <label>원문 또는 메모 <textarea id="source" rows="10" placeholder="자료를 붙여 넣거나 파일을 불러와."></textarea></label>
           <button id="copy-source" type="button">선택한 부분을 문제 자료에 넣기</button>
           <p class="muted">문제의 ‘자료 보기’에 넣은 내용만 퀴즈 파일에 포함돼.</p>

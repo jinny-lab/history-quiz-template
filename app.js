@@ -19,13 +19,16 @@ const fields = Array.from({ length: 5 }, (_, i) => {
   radio.type = 'radio';
   radio.name = 'answer';
   radio.setAttribute('aria-label', '선지 ' + (i + 1) + '을 정답으로 선택');
+  const answerLabel = el('label');
+  answerLabel.className = 'answer-target';
+  answerLabel.append(radio);
   const text = el('input');
   text.maxLength = limits.choice;
   const label = el('label', '선지 ' + (i + 1));
   label.append(text);
   const row = el('div');
   row.className = 'option-row';
-  row.append(radio, label);
+  row.append(answerLabel, label);
   $('option-fields').append(row);
   return { radio, text };
 });
@@ -124,7 +127,9 @@ async function importFile(input, maxBytes, apply) {
   $('editor-status').textContent = '';
   try {
     if (file.size > maxBytes) throw new Error('파일이 너무 커. 나누어서 불러와 줘.');
-    apply(await file.text());
+    if (apply(await file.text()) !== false) {
+      $(input.id + '-name').textContent = file.name;
+    }
   } catch (error) {
     $('editor-status').textContent = error instanceof SyntaxError ? 'JSON 파일 형식을 확인해 줘.' : error.message;
   } finally {
@@ -160,12 +165,15 @@ $('question-form').addEventListener('submit', event => {
   });
 });
 $('clear-question').addEventListener('click', () => { resetForm(); $('prompt').focus(); });
+for (const id of ['source-file', 'import-deck']) {
+  $(id + '-button').addEventListener('click', () => $(id).click());
+}
 $('source-file').addEventListener('change', () => importFile($('source-file'), 1024 ** 2, text => {
   $('source').value = text;
 }));
 $('import-deck').addEventListener('change', () => importFile($('import-deck'), 16 * 1024 ** 2, text => {
   const deck = parseDeck(JSON.parse(text));
-  if (draft.length && !window.confirm('현재 문항 목록을 이 파일의 문항으로 교체할까?')) return;
+  if (draft.length && !window.confirm('현재 문항 목록을 이 파일의 문항으로 교체할까?')) return false;
   draft = deck.questions;
   $('deck-title').value = deck.title;
   resetForm();
