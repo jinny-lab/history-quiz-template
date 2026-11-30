@@ -12,6 +12,7 @@ const button = (label, action) => {
   node.addEventListener('click', action);
   return node;
 };
+const defaultDeckTitle = '나의 퀴즈';
 let published, active, draft = [], editing = -1, current = 0, correct = 0;
 
 const fields = Array.from({ length: 5 }, (_, i) => {
@@ -173,7 +174,13 @@ $('source-file').addEventListener('change', () => importFile($('source-file'), 1
 }));
 $('import-deck').addEventListener('change', () => importFile($('import-deck'), 16 * 1024 ** 2, text => {
   const deck = parseDeck(JSON.parse(text));
-  if (draft.length && !window.confirm('현재 문항 목록을 이 파일의 문항으로 교체할까?')) return false;
+  const hasUnsavedInput = $('deck-title').value !== defaultDeckTitle
+    || ['prompt', 'question-source', 'explanation'].some(id => $(id).value !== '')
+    || fields.some(({ radio, text }) => radio.checked || text.value !== '');
+  if ((draft.length || hasUnsavedInput)
+    && !window.confirm('현재 문항 목록과 편집 중인 내용을 이 파일로 교체할까?')) {
+    return false;
+  }
   draft = deck.questions;
   $('deck-title').value = deck.title;
   resetForm();
@@ -206,7 +213,7 @@ $('edit-tab').addEventListener('click', () => showTab('edit'));
 $('next').addEventListener('click', () => { current++; renderQuestion(); });
 $('restart').addEventListener('click', () => start(active));
 
-$('deck-title').value = '나의 퀴즈';
+$('deck-title').value = defaultDeckTitle;
 resetForm();
 renderDraft();
 try {
