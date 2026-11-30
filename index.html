@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ALL라 퀴즈 템플릿</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./">ALL라</a>
+    <nav aria-label="화면 선택">
+      <button id="play-tab" aria-pressed="true" aria-controls="play">문제 풀기</button>
+      <button id="edit-tab" aria-pressed="false" aria-controls="edit">퀴즈 편집기</button>
+    </nav>
+  </header>
+  <main>
+    <section id="play" aria-labelledby="quiz-title">
+      <h1 id="quiz-title">퀴즈</h1>
+      <p id="load-status" role="status"></p>
+      <article id="game" class="panel" hidden>
+        <p id="progress" class="muted"></p>
+        <h2 id="question" tabindex="-1"></h2>
+        <details id="reference" hidden><summary>자료 보기</summary><p id="reference-text" class="source"></p></details>
+        <div id="choices" class="stack"></div>
+        <div id="feedback" role="status"></div>
+        <button id="next" class="primary" hidden>다음 문제</button>
+        <button id="restart" class="primary" hidden>다시 풀기</button>
+      </article>
+    </section>
+    <section id="edit" aria-labelledby="editor-title" hidden>
+      <h1 id="editor-title">퀴즈 편집기</h1>
+      <div class="toolbar">
+        <label>퀴즈 제목 <input id="deck-title" maxlength="100"></label>
+        <label>기존 퀴즈 열기 <input type="file" id="import-deck" accept=".json,application/json"></label>
+      </div>
+      <div class="columns">
+        <section class="panel stack" aria-labelledby="sources-title">
+          <h2 id="sources-title">작업 자료</h2>
+          <label>TXT·Markdown 파일 <input type="file" id="source-file" accept=".txt,.md,.markdown,text/plain,text/markdown"></label>
+          <label>원문 또는 메모 <textarea id="source" rows="10" placeholder="자료를 붙여 넣거나 파일을 불러와."></textarea></label>
+          <button id="copy-source" type="button">선택한 부분을 문제 자료에 넣기</button>
+          <p class="muted">문제의 ‘자료 보기’에 넣은 내용만 퀴즈 파일에 포함돼.</p>
+        </section>
+        <form id="question-form" class="panel stack">
+          <h2>문항 편집</h2>
+          <label>질문 <textarea id="prompt" rows="2" maxlength="1000" required></textarea></label>
+          <label>문제 자료 <textarea id="question-source" rows="3" maxlength="6000"></textarea></label>
+          <fieldset class="stack">
+            <legend>선지와 정답</legend>
+            <p class="muted">선지를 2~5개 입력하고, 정답 옆 원을 선택해.</p>
+            <div id="option-fields" class="stack"></div>
+          </fieldset>
+          <label>해설 <textarea id="explanation" rows="3" maxlength="3000"></textarea></label>
+          <div class="buttons">
+            <button id="save-question" class="primary" type="submit">문항 추가</button>
+            <button id="clear-question" type="button">새 문항 작성</button>
+          </div>
+        </form>
+      </div>
+      <section class="panel stack" aria-labelledby="list-title">
+        <h2 id="list-title">문항 목록</h2>
+        <ul id="draft-list" class="stack"></ul>
+        <div class="buttons">
+          <button id="preview">미리 풀기</button>
+          <button id="export" class="primary">questions.json 다운로드</button>
+        </div>
+        <p id="editor-status" role="status"></p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
