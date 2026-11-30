@@ -1,6 +1,6 @@
 # History Quiz Template
 
-A lightweight, customizable static web application for creating and sharing multiple-choice quizzes from your own study materials. Includes three Korean history sample questions and a Korean-language interface.
+A lightweight, customizable static web application for creating multiple-choice quizzes for personal study from your own study materials. Includes three Korean history sample questions and a Korean-language interface.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -20,16 +20,12 @@ A lightweight, customizable static web application for creating and sharing mult
 
 The button labels below match the Korean interface.
 
-1. On the template repository page, select **Use this template → Create a new repository** if the template option is enabled. Otherwise, copy the project files into a new repository.
-2. In your new repository, open **Settings → Pages**. Under **Build and deployment**, select **Deploy from a branch**, choose `main` and `/ (root)`, and save. Once the site is published, open its URL to try the sample quiz.
+1. Download the repository files for personal, noncommercial study.
+2. Run the application locally using the instructions below.
 3. Open the quiz editor (**퀴즈 편집기**). Load a plain text (`.txt`) or Markdown (`.md`) file, or paste your notes into the editor. For a PDF, copy and paste the passage you want to use.
 4. Write a question, add 2–5 answer choices, and select the correct answer. You can also add an explanation. To include a passage with the question, highlight it in your notes and select **선택한 부분을 문제 자료에 넣기** (Use selected text as the question passage). Then select **문항 추가** (Add question).
 5. Select **미리 풀기** (Preview quiz) to try your questions, then select **questions.json 다운로드** (Download `questions.json`).
-6. Replace `questions.json` in the root of your repository with the downloaded file and commit the change. Your questions will appear when GitHub Pages finishes redeploying. To edit them later, select **기존 퀴즈 열기** (Open existing quiz) in the editor and load your saved file.
-
-## Publish this project as a GitHub template
-
-If you are publishing the original template, upload the contents of the project folder to the root of a new repository. Make sure `index.html` is at the root, then open **Settings → General** and enable **Template repository**. Anyone who creates a repository from your template can enable GitHub Pages in their own copy.
+6. Replace `questions.json` in your local project folder with the downloaded file and reload the application. To edit them later, select **기존 퀴즈 열기** (Open existing quiz) in the editor and load your saved file.
 
 ## Run locally
 
@@ -50,7 +46,8 @@ history-quiz-template/
 ├── app.js
 ├── model.js
 ├── questions.json
-└── README.md
+├── README.md
+└── LICENSE
 ```
 
 | File | Purpose |
@@ -59,7 +56,7 @@ history-quiz-template/
 | `style.css` | Responsive layout and automatic light/dark themes |
 | `app.js` | Quiz navigation, grading, editing, file import, and export |
 | `model.js` | Quiz JSON validation |
-| `questions.json` | Sample quiz data; replace this file to publish your own questions |
+| `questions.json` | Sample quiz data; replace this file to load your own questions locally |
 
 ## Quiz data
 
@@ -94,6 +91,12 @@ A quiz must contain 1–300 questions, each with 2–5 distinct answer choices. 
 - The editor reads TXT and Markdown files in your browser (up to 1 MiB). Quiz JSON imports are limited to 16 MiB.
 - Only passages added to questions are included in the exported quiz. Download `questions.json` before closing the page to keep a copy of your work.
 - Answers are visible in a public repository's `questions.json`. Use this template for practice quizzes rather than secure assessments.
-- Only publish material you have permission to share.
+- Respect the rights of third-party study materials.
 
 This template is a standalone app, separate from the ALL라 platform.
+
+## License
+
+Copyright (c) 2026 jinny-lab.
+
+This project is source-available under the [Personal Noncommercial Educational Use License](./LICENSE). Viewing, downloading, running, and private modification for personal, noncommercial learning are permitted. Commercial use and redistribution or public hosting of original or modified software require prior written permission from the copyright holder. GitHub Terms of Service and applicable legal rights remain unaffected. Independently authored quiz content is not restricted merely because it was created with this software.
