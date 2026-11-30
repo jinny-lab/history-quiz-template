@@ -7,6 +7,12 @@ A lightweight, customizable static web application for creating multiple-choice 
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 ![JSON](https://img.shields.io/badge/JSON-555555?style=flat-square)
 
+## Live Demo
+
+[Open History Quiz Template](https://jinny-lab.github.io/history-quiz-template/)
+
+The official demo is hosted by the project owner. Use it for personal, noncommercial learning under the license below.
+
 ## Features
 
 - Multiple-choice quizzes with immediate feedback and final scores
